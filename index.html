@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maafin Dong 🥺</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 36px 28px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(238, 156, 167, 0.45);
+      border: 3px solid #fff;
+      position: relative;
+      z-index: 10;
+      transition: all 0.4s ease;
+    }
+
+    .emoji-box {
+      font-size: 76px;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      color: #d6456b;
+      font-size: 26px;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    p {
+      color: #6b5b6e;
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .funny-alert {
+      min-height: 22px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ff6b8b;
+      margin-bottom: 16px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      min-height: 60px;
+    }
+
+    button {
+      font-family: 'Fredoka', sans-serif;
+      border: none;
+      border-radius: 50px;
+      padding: 13px 26px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease, box-shadow 0.2s ease;
+    }
+
+    #btn-maafin {
+      background: linear-gradient(135deg, #42e695 0%, #3bb2b8 100%);
+      color: white;
+      box-shadow: 0 8px 20px rgba(59, 178, 184, 0.35);
+      z-index: 20;
+    }
+
+    #btn-maafin:hover {
+      transform: scale(1.06);
+    }
+
+    #btn-gamau {
+      background: #f1f2f6;
+      color: #747d8c;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      position: relative;
+      z-index: 30;
+    }
+
+    /* Tampilan setelah dimaafkan */
+    .hidden {
+      display: none;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: white;
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 16px;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .wa-btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Halaman Awal (Minta Maaf) -->
+  <div class="card" id="ask-card">
+    <div class="emoji-box" id="main-emoji">🥺</div>
+    <h1>Masih ngambek nih ceritanya?</h1>
+    <p>Maafin aku ya... Janji deh nggak ngulangin lagi. Masa iya bestie sendiri dicuekin terus 🥺👉👈</p>
+    
+    <div class="funny-alert" id="funny-text"></div>
+
+    <div class="btn-group">
+      <button id="btn-maafin" onclick="sudahDimaafin()">Iya, Maafin 💚</button>
+      <button id="btn-gamau">Gamau 😤</button>
+    </div>
+  </div>
+
+  <!-- Halaman Akhir (Setelah Dimaafin) -->
+  <div class="card hidden" id="success-card">
+    <div class="emoji-box">🥳💖</div>
+    <h1>Yeay! Makasih udah maafin!</h1>
+    <p>Gitu dong, kalau senyum kan makin cakep. Sebagai permintaan maaf, pilih aja mau jajan apa nanti aku traktir!</p>
+    
+    <!-- GANTI NOMOR WA DI BAWAH INI (Awali dengan 62, tanpa tanda + atau 0) -->
+    <a id="wa-link" class="wa-btn" href="#" target="_blank">
+      💬 Klaim Traktiran di WA
+    </a>
+  </div>
+
+  <script>
+    // ================= PENGATURAN MUDAH =================
+    const NOMOR_WA = "6281234567890"; // <-- Ganti dengan nomor WhatsApp kamu
+    const PESAN_WA = "Udah aku maafin ya! Sekarang mana traktirannya? 😋✨";
+    // ====================================================
+
+    const btnGamau = document.getElementById("btn-gamau");
+    const btnMaafin = document.getElementById("btn-maafin");
+    const funnyText = document.getElementById("funny-text");
+    const mainEmoji = document.getElementById("main-emoji");
+
+    const daftarTeksLucu = [
+      "Eits, gak kena! 😜",
+      "Yakin nih masih mau ngambek?",
+      "Tombolnya rusak, pencet sebelahnya aja!",
+      "Wlee gak bisa diklik 😝",
+      "Udah dong ngambeknya, nanti cepet tua lho~",
+      "Ayo pencet yang warna hijau aja!",
+      "Jangan pencet aku, aku cuma pajangan 🏃💨"
+    ];
+
+    const daftarEmoji = ["🥺", "😭", "🙏", "😿", "🥹", "👉👈"];
+
+    let jumlahKabur = 0;
+    let skalaMaafin = 1;
+
+    function kaburkanTombol(e) {
+      if (e) e.preventDefault();
+
+      // Pindahkan tombol ke body agar bebas bergerak di seluruh layar
+      if (btnGamau.parentElement !== document.body) {
+        document.body.appendChild(btnGamau);
+      }
+
+      btnGamau.style.position = "fixed";
+
+      // Hitung batas aman layar supaya tombol tidak terpotong keluar layar
+      const padding = 20;
+      const maxX = window.innerWidth - btnGamau.offsetWidth - padding;
+      const maxY = window.innerHeight - btnGamau.offsetHeight - padding;
+
+      const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      btnGamau.style.left = randomX + "px";
+      btnGamau.style.top = randomY + "px";
+
+      // Tampilkan teks kocak bergantian
+      funnyText.textContent = daftarTeksLucu[jumlahKabur % daftarTeksLucu.length];
+      mainEmoji.textContent = daftarEmoji[jumlahKabur % daftarEmoji.length];
+
+      // Perbesar tombol "Maafin" sedikit demi sedikit
+      jumlahKabur++;
+      skalaMaafin = Math.min(skalaMaafin + 0.12, 1.8);
+      btnMaafin.style.transform = `scale(${skalaMaafin})`;
+    }
+
+    // Trigger kabur saat kursor mendekat (PC) atau disentuh (HP)
+    btnGamau.addEventListener("mouseover", kaburkanTombol);
+    btnGamau.addEventListener("touchstart", kaburkanTombol, { passive: false });
+    btnGamau.addEventListener("click", kaburkanTombol);
+
+    function sudahDimaafin() {
+      // Sembunyikan tombol gamau yang melayang & kartu pertama
+      btnGamau.style.display = "none";
+      document.getElementById("ask-card").classList.add("hidden");
+      
+      // Tampilkan kartu perayaan
+      document.getElementById("success-card").classList.remove("hidden");
+
+      // Set link WhatsApp otomatis
+      const encodedText = encodeURIComponent(PESAN_WA);
+      document.getElementById("wa-link").href = `https://wa.me/${NOMOR_WA}?text=${encodedText}`;
+
+      // Jalankan efek konfeti meriah
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+
+      setTimeout(() => {
+        confetti({
+          particleCount: 60,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 }
+        });
+        confetti({
+          particleCount: 60,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 }
+        });
+      }, 300);
+    }
+  </script>
+</body>
+</html>
