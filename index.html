@@ -114,7 +114,6 @@
       z-index: 30;
     }
 
-    /* Tampilan setelah dimaafkan */
     .hidden {
       display: none;
     }
@@ -161,18 +160,18 @@
   <div class="card hidden" id="success-card">
     <div class="emoji-box">🥳💖</div>
     <h1>Yeay! Makasih udah maafin!</h1>
-    <p>Gitu dong, kalau senyum kan makin cakep. Sebagai permintaan maaf, pilih aja mau jajan apa nanti aku traktir!</p>
+    <p>Gitu dong, kalau nggak ngambek kan makin asik. Doa terbaik sama peluk virtual aja dulu ya, dompet lagi mode hemat nih 🤭✨</p>
     
     <!-- GANTI NOMOR WA DI BAWAH INI (Awali dengan 62, tanpa tanda + atau 0) -->
     <a id="wa-link" class="wa-btn" href="#" target="_blank">
-      💬 Klaim Traktiran di WA
+      💬 Kabarin di WA
     </a>
   </div>
 
   <script>
     // ================= PENGATURAN MUDAH =================
     const NOMOR_WA = "6281234567890"; // <-- Ganti dengan nomor WhatsApp kamu
-    const PESAN_WA = "Udah aku maafin ya! Sekarang mana traktirannya? 😋✨";
+    const PESAN_WA = "Udah aku maafin ya, aman! 😄✨";
     // ====================================================
 
     const btnGamau = document.getElementById("btn-gamau");
@@ -198,14 +197,12 @@
     function kaburkanTombol(e) {
       if (e) e.preventDefault();
 
-      // Pindahkan tombol ke body agar bebas bergerak di seluruh layar
       if (btnGamau.parentElement !== document.body) {
         document.body.appendChild(btnGamau);
       }
 
       btnGamau.style.position = "fixed";
 
-      // Hitung batas aman layar supaya tombol tidak terpotong keluar layar
       const padding = 20;
       const maxX = window.innerWidth - btnGamau.offsetWidth - padding;
       const maxY = window.innerHeight - btnGamau.offsetHeight - padding;
@@ -216,34 +213,26 @@
       btnGamau.style.left = randomX + "px";
       btnGamau.style.top = randomY + "px";
 
-      // Tampilkan teks kocak bergantian
       funnyText.textContent = daftarTeksLucu[jumlahKabur % daftarTeksLucu.length];
       mainEmoji.textContent = daftarEmoji[jumlahKabur % daftarEmoji.length];
 
-      // Perbesar tombol "Maafin" sedikit demi sedikit
       jumlahKabur++;
       skalaMaafin = Math.min(skalaMaafin + 0.12, 1.8);
       btnMaafin.style.transform = `scale(${skalaMaafin})`;
     }
 
-    // Trigger kabur saat kursor mendekat (PC) atau disentuh (HP)
     btnGamau.addEventListener("mouseover", kaburkanTombol);
     btnGamau.addEventListener("touchstart", kaburkanTombol, { passive: false });
     btnGamau.addEventListener("click", kaburkanTombol);
 
     function sudahDimaafin() {
-      // Sembunyikan tombol gamau yang melayang & kartu pertama
       btnGamau.style.display = "none";
       document.getElementById("ask-card").classList.add("hidden");
-      
-      // Tampilkan kartu perayaan
       document.getElementById("success-card").classList.remove("hidden");
 
-      // Set link WhatsApp otomatis
       const encodedText = encodeURIComponent(PESAN_WA);
       document.getElementById("wa-link").href = `https://wa.me/${NOMOR_WA}?text=${encodedText}`;
 
-      // Jalankan efek konfeti meriah
       confetti({
         particleCount: 100,
         spread: 70,
