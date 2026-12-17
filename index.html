@@ -118,24 +118,15 @@
       display: none;
     }
 
-    .wa-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    .restart-btn {
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
       color: white;
-      text-decoration: none;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      padding: 14px 28px;
-      border-radius: 50px;
-      font-size: 16px;
-      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
-      transition: transform 0.2s ease;
+      box-shadow: 0 8px 20px rgba(255, 117, 140, 0.35);
+      padding: 12px 24px;
+      font-size: 15px;
     }
 
-    .wa-btn:hover {
+    .restart-btn:hover {
       transform: scale(1.05);
     }
   </style>
@@ -160,20 +151,11 @@
   <div class="card hidden" id="success-card">
     <div class="emoji-box">🥳💖</div>
     <h1>Yeay! Makasih udah maafin!</h1>
-    <p>Gitu dong, kalau nggak ngambek kan makin asik. Doa terbaik sama peluk virtual aja dulu ya, dompet lagi mode hemat nih 🤭✨</p>
-    
-    <!-- GANTI NOMOR WA DI BAWAH INI (Awali dengan 62, tanpa tanda + atau 0) -->
-    <a id="wa-link" class="wa-btn" href="#" target="_blank">
-      💬 Kabarin di WA
-    </a>
+    <p>Gitu dong, kalau nggak ngambek kan makin asik. Peluk virtual dulu ya, dompet lagi mode hemat nih 🤭✨</p>
+    <button class="restart-btn" onclick="ulangDariAwal()">Main Lagi 🔁</button>
   </div>
 
   <script>
-    // ================= PENGATURAN MUDAH =================
-    const NOMOR_WA = "6281234567890"; // <-- Ganti dengan nomor WhatsApp kamu
-    const PESAN_WA = "Udah aku maafin ya, aman! 😄✨";
-    // ====================================================
-
     const btnGamau = document.getElementById("btn-gamau");
     const btnMaafin = document.getElementById("btn-maafin");
     const funnyText = document.getElementById("funny-text");
@@ -230,9 +212,6 @@
       document.getElementById("ask-card").classList.add("hidden");
       document.getElementById("success-card").classList.remove("hidden");
 
-      const encodedText = encodeURIComponent(PESAN_WA);
-      document.getElementById("wa-link").href = `https://wa.me/${NOMOR_WA}?text=${encodedText}`;
-
       confetti({
         particleCount: 100,
         spread: 70,
@@ -253,6 +232,23 @@
           origin: { x: 1 }
         });
       }, 300);
+    }
+
+    function ulangDariAwal() {
+      jumlahKabur = 0;
+      skalaMaafin = 1;
+      funnyText.textContent = "";
+      mainEmoji.textContent = "🥺";
+      btnMaafin.style.transform = "scale(1)";
+
+      btnGamau.style.display = "inline-block";
+      btnGamau.style.position = "relative";
+      btnGamau.style.left = "auto";
+      btnGamau.style.top = "auto";
+      document.querySelector(".btn-group").appendChild(btnGamau);
+
+      document.getElementById("success-card").classList.add("hidden");
+      document.getElementById("ask-card").classList.remove("hidden");
     }
   </script>
 </body>
